@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Dynamic Task Manager & Productivity Tracker</title>
+        <link rel="stylesheet" href="./assets/css/styles.css" />
+        <link
+            rel="shortcut icon"
+            href="./assets/icons/android-chrome-192x192.png"
+            type="image/x-icon"
+        />
+        <link
+            rel="shortcut icon"
+            href="./assets/icons/android-chrome-512x512.png"
+            type="image/x-icon"
+        />
+        <link
+            rel="shortcut icon"
+            href="./assets/icons/apple-touch-icon.png"
+            type="image/x-icon"
+        />
+        <link
+            rel="shortcut icon"
+            href="./assets/icons/favicon-16x16.png"
+            type="image/x-icon"
+        />
+        <link
+            rel="shortcut icon"
+            href="./assets/icons/favicon-32x32.png"
+            type="image/x-icon"
+        />
+        <link
+            rel="shortcut icon"
+            href="./assets/icons/favicon.ico"
+            type="image/x-icon"
+        />
+    </head>
+    <body>
+        <header>
+            <section>
+                <h2>Tasks</h2>
+                <p>
+                    <span id="total_active">0</span> active,
+                    <span id="total_completed">0</span> completed
+                </p>
+            </section>
+            <section id="day_date_container">Loading..</section>
+        </header>
+        <main>
+            <form method="post" id="add_task_form">
+                <input
+                    name="task_value"
+                    id="task_value"
+                    type="text"
+                    placeholder="Add a new task..."
+                />
+                <select name="task_category" id="task_category">
+                    <option value="">Category</option>
+                    <option value="Work">Work</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Study">Study</option>
+                </select>
+                <label>
+                    <input type="date" id="task_date" />
+                    <span>Due date</span>
+                </label>
+                <button type="submit">Add</button>
+            </form>
+            <section class="second">
+                <div class="second_section_buttons">
+                    <button
+                        class="filter_button_for_all"
+                        id="filter_button_active"
+                    >
+                        All
+                        <span id="filter_all_task_count">0</span>
+                    </button>
+                    <button class="filter_button_for_active">
+                        Active
+                        <span id="filter_active_task_count">0</span>
+                    </button>
+                    <button class="filter_button_for_completed">
+                        Completed
+                        <span id="filter_completed_task_count">0</span>
+                    </button>
+                </div>
+                <div class="search_input_container">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                    >
+                        <path
+                            d="M18.031 16.6168L22.3137 20.8995L20.8995 22.3137L16.6168 18.031C15.0769 19.263 13.124 20 11 20C6.032 20 2 15.968 2 11C2 6.032 6.032 2 11 2C15.968 2 20 6.032 20 11C20 13.124 19.263 15.0769 18.031 16.6168ZM16.0247 15.8748C17.2475 14.6146 18 12.8956 18 11C18 7.1325 14.8675 4 11 4C7.1325 4 4 7.1325 4 11C4 14.8675 7.1325 18 11 18C12.8956 18 14.6146 17.2475 15.8748 16.0247L16.0247 15.8748Z"
+                        ></path>
+                    </svg>
+                    <input
+                        type="text"
+                        id="search_field"
+                        placeholder="Search tasks..."
+                    />
+                </div>
+            </section>
+
+            <section class="task_container"></section>
+            <div class="no_tasks">No tasks yet...</div>
+        </main>
+
+        <div class="popup_modal">
+            <div>
+                <h4></h4>
+                <button>
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                    >
+                        <path
+                            d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"
+                        ></path>
+                    </svg>
+                </button>
+            </div>
+            <p></p>
+        </div>
+        <script src="./assets/javascript/script.js"></script>
+    </body>
+</html>

@@ -1,0 +1,386 @@
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --surface-color: #fbfaf6;
+    --main-text-color: #1e1d1a;
+    --secondary-text-color: #535048;
+    --accent-color: #b4532a;
+    --page-background-color: #f6f3ec;
+    --hovered-accent-color: #d36435;
+    --hovered-row-background-color: #f0ece2;
+    --border-color: rgba(128, 128, 128, 0.292);
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    font-optical-sizing: auto;
+    background-color: var(--page-background-color);
+}
+
+input,
+select,
+textarea,
+button {
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+svg {
+    width: 0.8rem;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 2rem;
+    padding-bottom: 1rem;
+    margin: 0 auto;
+    width: 80%;
+    border-bottom: 1px solid var(--border-color);
+}
+
+header h2 {
+    font-family: 'Newsreader', serif;
+    font-optical-sizing: auto;
+    margin-bottom: 0.5rem;
+    font-weight: 400;
+    font-size: 2rem;
+}
+
+header p,
+#day_date_container {
+    color: var(--secondary-text-color);
+    font-weight: 300;
+    font-size: 0.8rem;
+}
+
+main {
+    padding: 2rem 0;
+    width: 80%;
+    margin: 0 auto;
+}
+
+#add_task_form {
+    background-color: var(--surface-color);
+    padding: 0.5rem;
+    border-radius: 0.2rem;
+    border: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+#add_task_form input[type='text'] {
+    width: 70%;
+    padding: 0.5rem 0;
+    outline: none;
+    border: none;
+    background: transparent;
+}
+
+select {
+    background-color: transparent;
+    border-radius: 0.2rem;
+    cursor: pointer;
+    appearance: none;
+    padding: 0.2rem 0.5rem;
+    padding-right: 2rem;
+    background-image: url('../icons/arrow-down-double-fill.svg');
+    background-repeat: no-repeat;
+    background-size: 0.7rem;
+    background-position: right 8px center;
+    border: 1px solid var(--border-color);
+    font-size: 0.8rem;
+    color: var(--secondary-text-color);
+    width: 10%;
+}
+
+#add_task_form label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 10%;
+}
+
+#add_task_form label input {
+    border: 1px solid var(--border-color);
+    padding: 0.35rem 0.5rem;
+    background-color: transparent;
+    border-radius: 0.2rem;
+    cursor: pointer;
+    color: transparent;
+    outline: none;
+    font-size: 0.7rem;
+    width: 100%;
+}
+
+#add_task_form label span {
+    position: absolute;
+    left: 0.5rem;
+    pointer-events: none;
+    color: var(--secondary-text-color);
+    font-size: 0.8rem;
+}
+
+#add_task_form label input:focus,
+#add_task_form label input:valid {
+    color: var(--main-text-color);
+    font-size: 0.6rem;
+}
+
+#add_task_form label input:focus + span,
+#add_task_form label input:valid + span {
+    display: none;
+}
+
+#add_task_form button {
+    padding: 0.2rem 0.7rem;
+    background-color: var(--accent-color);
+    cursor: pointer;
+    border: none;
+    border-radius: 0.2rem;
+    color: var(--surface-color);
+    transition: all 0.3s ease;
+    width: 5%;
+}
+
+#add_task_form button:hover {
+    background-color: var(--hovered-accent-color);
+}
+
+.second {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.second_section_buttons button {
+    border: none;
+    background-color: transparent;
+    margin-right: 2rem;
+    font-size: 1rem;
+    cursor: pointer;
+    color: var(--secondary-text-color);
+}
+
+#filter_button_active {
+    color: var(--accent-color);
+    border-bottom: 2px solid var(--accent-color);
+}
+
+.search_input_container {
+    display: flex;
+    align-items: center;
+    background-color: var(--surface-color);
+    padding: 0.3rem 0.5rem;
+    border-radius: 0.2rem;
+    border: 1px solid var(--border-color);
+}
+
+.search_input_container svg {
+    margin-right: 0.5rem;
+    color: var(--secondary-text-color);
+}
+
+.search_input_container input {
+    background-color: transparent;
+    border: none;
+    outline: none;
+}
+
+.task_container {
+    padding-top: 2rem;
+    width: 100%;
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 1rem;
+    padding: 1rem 0.5rem;
+    transition:
+        opacity 0.3s ease,
+        background-color 0.3s ease;
+}
+
+.task:hover {
+    background-color: var(--surface-color);
+}
+
+.task div {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.task svg {
+    cursor: grab;
+}
+
+.task input[type='checkbox'] {
+    height: 1rem;
+    width: 1rem;
+    accent-color: var(--main-text-color);
+    cursor: pointer;
+}
+
+.task #task_text {
+    outline: none;
+    border: none;
+    background: transparent;
+    width: 35rem;
+    pointer-events: none;
+    text-decoration: line-through;
+    text-decoration-color: transparent;
+    transition:
+        text-decoration-color 0.5s ease,
+        color 0.3s ease;
+}
+
+.task select {
+    background: none;
+    padding-right: 0.5rem;
+    width: auto;
+    pointer-events: none;
+}
+
+.task button {
+    background: none;
+    border: none;
+    color: var(--secondary-text-color);
+    transition: all 0.3s linear;
+    cursor: pointer;
+}
+
+.task button:first-of-type {
+    color: #264653;
+}
+
+.task button:last-of-type {
+    color: #991b1b;
+}
+
+#task_date {
+    font-size: 0.9rem;
+    background: transparent;
+    border: none;
+    text-align: center;
+    width: 6rem;
+    color: var(--secondary-text-color);
+    pointer-events: none;
+    outline: none;
+}
+
+.no_tasks {
+    margin-top: 7rem;
+    color: var(--secondary-text-color);
+    font-size: 3rem;
+    text-align: center;
+}
+
+.popup_modal {
+    position: absolute;
+    bottom: 2rem;
+    right: -50%;
+    min-width: 25rem;
+    max-width: 35rem;
+    background-color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 0.2rem;
+    transition: all 0.3s linear;
+}
+
+.popup_modal div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+}
+.popup_modal div h4 {
+    font-size: 0.8rem;
+    color: var(--accent-color);
+}
+
+.popup_modal div button {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.popup_modal div svg,
+.popup_modal div svg path {
+    pointer-events: none;
+}
+
+.popup_modal > p {
+    font-size: 0.8rem;
+}
+
+.task.dragging {
+    opacity: 0.4;
+}
+
+.task.drag_over {
+    background-color: white;
+    box-shadow: 0 2px 0 var(--accent-color);
+}
+
+.task_completed {
+    opacity: 0.5;
+}
+
+.task #task_text.line_through {
+    text-decoration-color: var(--secondary-text-color);
+    color: var(--secondary-text-color);
+}
+
+#task_update_button {
+    padding: 0.2rem 0.7rem;
+    background-color: var(--accent-color);
+    cursor: pointer;
+    border: none;
+    border-radius: 0.2rem;
+    color: var(--surface-color);
+    transition: all 0.3s ease;
+}
+
+#task_update_button:hover {
+    background-color: var(--hovered-accent-color);
+}
+
+.task .task_update_button {
+    padding: .2rem .7rem;
+    background-color: var(--accent-color);
+    color: var(--surface-color);
+    border-radius: .2rem;
+}
+
+.task .task_update_button:hover {
+    background-color: var(--hovered-accent-color);
+}
+
+.task button.task_cancel_button {
+    color: var(--secondary-text-color);
+}

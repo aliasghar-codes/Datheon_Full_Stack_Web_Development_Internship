@@ -1,0 +1,264 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --page-background: #e9eef2;
+    --main-text-color: #1a2430;
+    --secondary-text-color: #52606d;
+    --button-text-color: #f4f6f8;
+    --border-color: rgba(26, 36, 48, 0.25);
+}
+
+html,
+body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-optical-sizing: auto;
+    background: var(--page-background);
+    background-attachment: fixed;
+    color: var(--main-text-color);
+    transition: color 0.3s ease;
+}
+
+input,
+button {
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+/* weather themes (applied on body from javascript) */
+body.weather_sunny {
+    --page-background: linear-gradient(170deg, #6bb9ff 0%, #bfe3ff 55%, #ffeccc 100%);
+    --main-text-color: #0f2233;
+    --secondary-text-color: #36506a;
+    --button-text-color: #eef7ff;
+    --border-color: rgba(15, 34, 51, 0.25);
+}
+
+body.weather_cloudy {
+    --page-background: linear-gradient(170deg, #dfe5ea 0%, #aebbc6 100%);
+}
+
+body.weather_snowy {
+    --page-background: linear-gradient(170deg, #f4f8fb 0%, #bccfdd 100%);
+}
+
+body.weather_rainy {
+    --page-background: linear-gradient(170deg, #4a6178 0%, #1f2d3a 100%);
+    --main-text-color: #f2f5f8;
+    --secondary-text-color: #c3cfda;
+    --button-text-color: #1f2d3a;
+    --border-color: rgba(242, 245, 248, 0.3);
+}
+
+body.weather_night {
+    --page-background: linear-gradient(170deg, #1d2145 0%, #0a0c1d 100%);
+    --main-text-color: #ebeaff;
+    --secondary-text-color: #aeb1d6;
+    --button-text-color: #14182b;
+    --border-color: rgba(235, 234, 255, 0.3);
+}
+
+main {
+    width: 80%;
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 2.5rem 0;
+}
+
+header h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+}
+
+#search_city_form {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--main-text-color);
+}
+
+#search_city_form input {
+    flex: 1;
+    padding: 0.5rem 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--main-text-color);
+    font-weight: 500;
+}
+
+#search_city_form input::placeholder {
+    color: var(--secondary-text-color);
+}
+
+#search_city_form button {
+    padding: 0.5rem 1.2rem;
+    border: none;
+    border-radius: 0.3rem;
+    background-color: var(--main-text-color);
+    color: var(--button-text-color);
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+#search_city_form button:hover {
+    opacity: 0.8;
+}
+
+#search_city_form button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.error_message {
+    min-height: 1.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.loader {
+    display: none;
+    margin: 6rem auto 0 auto;
+    width: 3rem;
+    height: 3rem;
+    border: 4px solid var(--border-color);
+    border-top-color: var(--main-text-color);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.no_weather {
+    margin-top: 6rem;
+    color: var(--secondary-text-color);
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.weather_container {
+    display: none;
+    padding-top: 1.5rem;
+}
+
+.city_name {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.temperature {
+    font-size: clamp(6rem, 25vw, 15rem);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    margin: 0.5rem 0 1rem 0;
+}
+
+.condition {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding-bottom: 2rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.weather_icon {
+    width: 2.2rem;
+    height: 2.2rem;
+}
+
+.metrics,
+.forecast_container {
+    display: flex;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.metric {
+    flex: 1;
+    padding-left: 1rem;
+    border-left: 1px solid var(--border-color);
+}
+
+.metric:first-child,
+.forecast_day:first-child {
+    padding-left: 0;
+    border-left: none;
+}
+
+.metric span {
+    font-size: 0.8rem;
+    color: var(--secondary-text-color);
+}
+
+.metric h4 {
+    margin-top: 0.2rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.forecast_container {
+    overflow-x: auto;
+}
+
+.forecast_day {
+    flex: 1 0 6.5rem;
+    padding-left: 1rem;
+    border-left: 1px solid var(--border-color);
+}
+
+.forecast_day h4 {
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.forecast_day .weather_icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0.6rem 0;
+}
+
+.forecast_day p {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    main {
+        width: 90%;
+    }
+
+    .city_name {
+        font-size: 1.7rem;
+    }
+
+    .condition {
+        font-size: 1.2rem;
+    }
+
+    .metric h4 {
+        font-size: 1.1rem;
+    }
+}

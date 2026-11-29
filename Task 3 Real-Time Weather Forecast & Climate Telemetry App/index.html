@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Skylog</title>
+        <link rel="stylesheet" href="./assets/css/styles.css" />
+    </head>
+    <body>
+        <main>
+            <header>
+                <h2>Skylog</h2>
+            </header>
+
+            <form method="post" id="search_city_form">
+                <input
+                    name="city_value"
+                    id="city_value"
+                    type="text"
+                    placeholder="Search a city..."
+                    autocomplete="off"
+                />
+                <button type="submit">Search</button>
+            </form>
+            <p class="error_message"></p>
+
+            <div class="loader"></div>
+
+            <section class="weather_container"></section>
+            <div class="no_weather">Type a city to see its weather.</div>
+        </main>
+
+        <script src="./assets/javascript/script.js"></script>
+    </body>
+</html>

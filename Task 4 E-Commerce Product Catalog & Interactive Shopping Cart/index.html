@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Stockroom</title>
+        <link rel="stylesheet" href="./assets/css/styles.css" />
+    </head>
+    <body>
+        <nav class="navbar">
+            <h2 class="logo">Stockroom</h2>
+            <div class="search_input_container">
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                >
+                    <path
+                        d="M18.031 16.6168L22.3137 20.8995L20.8995 22.3137L16.6168 18.031C15.0769 19.263 13.124 20 11 20C6.032 20 2 15.968 2 11C2 6.032 6.032 2 11 2C15.968 2 20 6.032 20 11C20 13.124 19.263 15.0769 18.031 16.6168ZM16.0247 15.8748C17.2475 14.6146 18 12.8956 18 11C18 7.1325 14.8675 4 11 4C7.1325 4 4 7.1325 4 11C4 14.8675 7.1325 18 11 18C12.8956 18 14.6146 17.2475 15.8748 16.0247L16.0247 15.8748Z"
+                    ></path>
+                </svg>
+                <input
+                    type="text"
+                    id="search_field"
+                    placeholder="Search products..."
+                    autocomplete="off"
+                />
+            </div>
+            <button class="cart_button">
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <path d="M6 7h12l1 13H5L6 7Z" />
+                    <path d="M9 7a3 3 0 0 1 6 0" />
+                </svg>
+                Cart
+                <span id="cart_badge">0</span>
+            </button>
+        </nav>
+
+        <main>
+            <div class="category_container">
+                <button
+                    class="category_button"
+                    id="category_button_active"
+                    data-category="All"
+                >
+                    All
+                </button>
+                <button class="category_button" data-category="Electronics">
+                    Electronics
+                </button>
+                <button class="category_button" data-category="Jewelry">
+                    Jewelry
+                </button>
+                <button class="category_button" data-category="Clothing">
+                    Clothing
+                </button>
+            </div>
+
+            <section class="product_grid"></section>
+        </main>
+
+        <div class="cart_overlay"></div>
+        <aside class="cart_drawer">
+            <div class="cart_header">
+                <h3>
+                    Your cart
+                    <span id="cart_item_count">0 items</span>
+                </h3>
+                <button class="cart_close_button">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                    >
+                        <path
+                            d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"
+                        ></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="cart_items"></div>
+            <div class="cart_footer">
+                <p class="shipping_hint" id="shipping_hint"></p>
+                <div class="summary_row">
+                    <span>Subtotal</span>
+                    <span id="cart_subtotal">$0.00</span>
+                </div>
+                <div class="summary_row">
+                    <span>Tax (8%)</span>
+                    <span id="cart_tax">$0.00</span>
+                </div>
+                <div class="summary_row">
+                    <span>Shipping</span>
+                    <span id="cart_shipping">$0.00</span>
+                </div>
+                <div class="summary_row total_row">
+                    <span>Total</span>
+                    <span id="cart_total">$0.00</span>
+                </div>
+                <button class="checkout_button">Checkout</button>
+            </div>
+        </aside>
+
+        <div class="checkout_overlay">
+            <div class="checkout_modal">
+                <div id="checkout_step_one">
+                    <div class="checkout_header">
+                        <h3>Checkout</h3>
+                        <button class="checkout_close_button">
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                            >
+                                <path
+                                    d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"
+                                ></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="summary_row">
+                        <span>Items</span>
+                        <span id="checkout_item_count">0</span>
+                    </div>
+                    <div class="summary_row total_row">
+                        <span>Order total</span>
+                        <span id="checkout_total">$0.00</span>
+                    </div>
+                    <form id="checkout_form">
+                        <input
+                            type="text"
+                            id="customer_name"
+                            placeholder="Full name"
+                        />
+                        <input
+                            type="text"
+                            id="customer_email"
+                            placeholder="Email address"
+                        />
+                        <button type="submit" id="place_order_button">
+                            Place order
+                        </button>
+                    </form>
+                </div>
+
+                <div id="checkout_step_two">
+                    <svg
+                        class="success_icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="M5 13l4 4L19 7" />
+                    </svg>
+                    <h3>Order confirmed</h3>
+                    <p id="order_number"></p>
+                    <p id="order_email_text"></p>
+                    <button id="continue_shopping_button">
+                        Continue shopping
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="popup_modal">
+            <div>
+                <h4></h4>
+                <button>
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                    >
+                        <path
+                            d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"
+                        ></path>
+                    </svg>
+                </button>
+            </div>
+            <p></p>
+        </div>
+
+        <script src="./assets/javascript/script.js"></script>
+    </body>
+</html>
