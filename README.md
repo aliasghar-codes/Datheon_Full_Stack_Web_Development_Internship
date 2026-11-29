@@ -17,18 +17,18 @@ This repository has the projects I completed for the Datheon Full Stack Web Deve
 ```
 Datheon_Full_Stack_Web_Development_Internship/
 ├── README.md
-├── task-manager/
+├── Task 2 Dynamic Task Manager & Productivity Tracker/
 │   ├── index.html
 │   └── assets/
 │       ├── css/styles.css
 │       ├── javascript/script.js
 │       └── icons/
-├── skylog/
+├── Task 3 Real-Time Weather Forecast & Climate Telemetry App/
 │   ├── index.html
 │   └── assets/
 │       ├── css/styles.css
 │       └── javascript/script.js
-└── stockroom/
+└── Task 4 E-Commerce Product Catalog & Interactive Shopping Cart/
     ├── index.html
     └── assets/
         ├── css/styles.css
