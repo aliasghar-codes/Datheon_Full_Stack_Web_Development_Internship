@@ -384,3 +384,173 @@ select {
 .task button.task_cancel_button {
     color: var(--secondary-text-color);
 }
+
+@media (max-width: 1024px) {
+    header,
+    main {
+        width: 90%;
+    }
+
+    #add_task_form input[type='text'] {
+        width: 50%;
+    }
+
+    #add_task_form select,
+    #add_task_form label {
+        width: 18%;
+    }
+
+    #add_task_form button {
+        width: 10%;
+    }
+
+    .task #task_text {
+        width: 20rem;
+    }
+}
+
+@media (max-width: 768px) {
+    header,
+    main {
+        width: 92%;
+    }
+
+    header h2 {
+        font-size: 1.6rem;
+    }
+
+    #add_task_form {
+        flex-wrap: wrap;
+        gap: 0.6rem;
+    }
+
+    #add_task_form input[type='text'] {
+        width: 100%;
+        padding: 0.4rem 0.2rem;
+    }
+
+    #add_task_form select,
+    #add_task_form label {
+        width: calc(50% - 0.3rem);
+    }
+
+    #add_task_form select {
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+
+    #add_task_form label input {
+        padding: 0.5rem;
+    }
+
+    #add_task_form button {
+        width: 100%;
+        padding: 0.6rem;
+    }
+
+    .second {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+
+    .second_section_buttons {
+        display: flex;
+        overflow-x: auto;
+    }
+
+    .second_section_buttons button {
+        margin-right: 1.2rem;
+        font-size: 0.95rem;
+        white-space: nowrap;
+    }
+
+    .search_input_container input {
+        width: 100%;
+    }
+
+    .task {
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-bottom: 0.5rem;
+        padding: 0.8rem 0.5rem;
+    }
+
+    .task div {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    .task #task_text {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+    }
+
+    #task_date {
+        width: auto;
+        text-align: left;
+    }
+
+    .task .edit_task_button,
+    .task .task_update_button {
+        margin-left: auto;
+    }
+
+    .no_tasks {
+        margin-top: 4rem;
+        font-size: 2rem;
+    }
+
+    .popup_modal {
+        position: fixed;
+        bottom: 1rem;
+        z-index: 100;
+        width: calc(100% - 2rem);
+        min-width: 0;
+        max-width: none;
+    }
+
+    .popup_modal:not([style*='1rem']) {
+        visibility: hidden;
+        opacity: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding-top: 1.2rem;
+    }
+
+    header h2 {
+        font-size: 1.4rem;
+    }
+
+    #add_task_form select,
+    #add_task_form label {
+        width: 100%;
+    }
+
+    .second_section_buttons button {
+        margin-right: 1rem;
+        font-size: 0.9rem;
+    }
+
+    .task select {
+        font-size: 0.75rem;
+    }
+
+    #task_date {
+        font-size: 0.8rem;
+    }
+
+    .no_tasks {
+        font-size: 1.5rem;
+    }
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .task svg {
+        display: none;
+    }
+}
